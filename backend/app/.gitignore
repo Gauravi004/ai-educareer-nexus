@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+frontend/node_modules/
+
+# builds
+dist/
+build/
+
+# env
+.env
+
+# zip files
+*.zip
+
+# caches
+.cache/
+frontend/node_modules/.cache/
+
+# logs
+*.log

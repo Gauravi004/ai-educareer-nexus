@@ -1,0 +1,14 @@
+# ── Heavy ML deps (slow first time, Docker-cached after) ──────────
+# PyTorch CPU-only (much smaller than CUDA build — ~700MB vs ~3GB)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.3.0+cpu
+torchvision==0.18.0+cpu
+
+# Computer Vision
+opencv-python-headless==4.9.0.80
+mediapipe==0.10.14
+facenet-pytorch==2.5.3
+
+# NLP
+transformers==4.41.0
+tokenizers==0.19.1

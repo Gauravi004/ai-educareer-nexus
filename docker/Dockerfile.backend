@@ -1,0 +1,24 @@
+FROM python:3.11-slim
+
+# ── System deps (one cached layer) ────────────────────────────────
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 libglib2.0-0 libsm6 libxext6 libxrender1 libgomp1 curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# ── Layer 1: lightweight API deps (fast, rarely changes) ──────────
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
+
+# ── Layer 2: heavy ML deps (slow, cached after first build) ───────
+COPY requirements-ml.txt .
+RUN pip install --no-cache-dir -r requirements-ml.txt
+
+# ── App code (changes often — last layer) ─────────────────────────
+COPY . .
+
+RUN mkdir -p /models /app/uploads/faces /app/uploads/snapshots
+
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

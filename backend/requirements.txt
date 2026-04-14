@@ -1,0 +1,66 @@
+# ── Web Framework ──────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+websockets==12.0
+
+# ── Database ───────────────────────────────────────────────────────
+sqlalchemy[asyncio]==2.0.30
+asyncpg==0.29.0
+alembic==1.13.1
+psycopg2-binary==2.9.9
+
+# ── Cache ──────────────────────────────────────────────────────────
+redis==5.0.4
+aioredis==2.0.1
+
+# ── Task Queue ─────────────────────────────────────────────────────
+celery==5.4.0
+flower==2.0.1
+
+# ── Auth ───────────────────────────────────────────────────────────
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dotenv==1.0.1
+
+# ── Validation ─────────────────────────────────────────────────────
+pydantic==2.7.1
+pydantic-settings==2.2.1
+email-validator==2.1.1
+
+# ── CV & Face Recognition ──────────────────────────────────────────
+opencv-python-headless==4.9.0.80
+Pillow==10.3.0
+mediapipe==0.10.14
+facenet-pytorch==2.5.3
+dlib==19.24.4
+
+# ── Deep Learning ──────────────────────────────────────────────────
+torch==2.3.0
+torchvision==0.18.0
+tensorflow==2.16.1
+# For CPU-only: torch --index-url https://download.pytorch.org/whl/cpu
+
+# ── NLP & Transformers ─────────────────────────────────────────────
+transformers==4.41.0
+datasets==2.19.1
+tokenizers==0.19.1
+
+# ── ML ─────────────────────────────────────────────────────────────
+scikit-learn==1.4.2
+numpy==1.26.4
+scipy==1.13.0
+pandas==2.2.2
+joblib==1.4.2
+
+# ── HTTP Client ────────────────────────────────────────────────────
+httpx==0.27.0
+aiohttp==3.9.5
+
+# ── Serialization ──────────────────────────────────────────────────
+orjson==3.10.3
+
+# ── Logging & Monitoring ───────────────────────────────────────────
+loguru==0.7.2
+prometheus-client==0.20.0
+sentry-sdk[fastapi]==2.3.1
